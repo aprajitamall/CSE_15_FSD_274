@@ -12,6 +12,10 @@ app.use(express.json());
 // MongoDB connection
 connectDB();
 
+// Book routes
+const bookRoutes = require('./routes/bookRoutes');
+app.use('/api/books', bookRoutes);
+
 // Default route
 app.get('/', (req, res) => {
     res.status(200).json({
