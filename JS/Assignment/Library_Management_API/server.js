@@ -16,6 +16,10 @@ connectDB();
 const bookRoutes = require('./routes/bookRoutes');
 app.use('/api/books', bookRoutes);
 
+// Issue routes
+const issueRoutes = require('./routes/issueRoutes');
+app.use('/api/issues', issueRoutes);
+
 // Default route
 app.get('/', (req, res) => {
     res.status(200).json({
@@ -29,3 +33,4 @@ const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
 });
+
